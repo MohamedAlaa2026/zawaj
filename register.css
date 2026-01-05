@@ -1,0 +1,699 @@
+/* ===========================================
+   صفحة التسجيل - زواج كريم
+   تصميم خاص بصفحة التسجيل والتحقق
+============================================ */
+
+/* ========== توجيه شرعي ========== */
+.sharia-guidance {
+    padding: 40px 0;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.05), rgba(212, 167, 106, 0.05));
+}
+
+.guidance-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-right: 5px solid var(--primary-color);
+}
+
+.guidance-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.guidance-content h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guidance-content > p {
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.guidance-ref {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* ========== خطوات التسجيل ========== */
+.registration-steps {
+    background-color: white;
+    padding: 60px 0;
+}
+
+.steps-progress {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.steps-progress::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    right: 20%;
+    left: 20%;
+    height: 3px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.step.active {
+    opacity: 1;
+}
+
+.step.active .step-circle {
+    background: var(--gradient-primary);
+    color: white;
+    transform: scale(1.1);
+}
+
+.step-circle {
+    width: 80px;
+    height: 80px;
+    background-color: white;
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.step-info {
+    text-align: center;
+}
+
+.step-info h4 {
+    color: var(--dark-color);
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.step-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+/* ========== نموذج التسجيل ========== */
+.registration-form-section {
+    background-color: #f8f4e9;
+    padding: 60px 0;
+}
+
+.registration-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.form-step {
+    padding: 40px;
+    display: none;
+}
+
+.form-step.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.step-header h3 {
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.step-header h3 i {
+    color: var(--primary-color);
+}
+
+.step-header p {
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+/* نموذج التسجيل */
+.registration-form {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--dark-color);
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-group label i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: white;
+    color: var(--text-color);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.form-help {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.password-input {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* أقسام النموذج */
+.form-section {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h4 {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+}
+
+.form-section h4 i {
+    color: var(--primary-color);
+}
+
+/* اتفاقيات */
+.form-agreement {
+    background-color: #f8f4e9;
+    padding: 25px;
+    border-radius: var(--radius-md);
+    margin: 30px 0;
+}
+
+.agreement-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.agreement-check:last-child {
+    margin-bottom: 0;
+}
+
+.agreement-check input[type="checkbox"] {
+    margin-top: 5px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.agreement-check label {
+    color: var(--text-color);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.agreement-check a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.agreement-check a:hover {
+    text-decoration: underline;
+}
+
+/* أزرار التنقل */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-actions .btn {
+    min-width: 120px;
+}
+
+/* ========== الخطوة الثالثة ========== */
+.verification-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.summary-section {
+    background-color: #f8f4e9;
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 30px;
+}
+
+.summary-section h4 {
+    color: var(--dark-color);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.summary-item {
+    padding: 15px;
+    background-color: white;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.summary-item h5 {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.summary-item p {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+/* المستندات */
+.documents-section {
+    margin-bottom: 30px;
+}
+
+.documents-section h4 {
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.documents-section > p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.document-item {
+    background-color: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: var(--transition);
+}
+
+.document-item:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-md);
+}
+
+.document-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(212, 167, 106, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.document-info {
+    flex: 1;
+}
+
+.document-info h5 {
+    color: var(--dark-color);
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.document-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.document-upload {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.upload-status {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    padding: 5px 12px;
+    background-color: #f5f5f5;
+    border-radius: var(--radius-sm);
+}
+
+.upload-status.uploaded {
+    color: var(--success-color);
+    background-color: rgba(46, 125, 50, 0.1);
+}
+
+/* الإقرارات النهائية */
+.final-agreements {
+    background-color: #f8f4e9;
+    padding: 25px;
+    border-radius: var(--radius-md);
+    margin-bottom: 30px;
+}
+
+.agreement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.agreement-item:last-child {
+    margin-bottom: 0;
+}
+
+.agreement-item input[type="checkbox"] {
+    margin-top: 5px;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.agreement-item label {
+    color: var(--text-color);
+    line-height: 1.6;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* قسم الإرسال */
+.submit-section {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.sharia-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.05), rgba(212, 167, 106, 0.05));
+    border-radius: var(--radius-lg);
+}
+
+.sharia-note i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.sharia-note p {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    max-width: 600px;
+}
+
+/* ========== نصائح التسجيل ========== */
+.registration-tips {
+    padding: 60px 0;
+    background-color: white;
+}
+
+.tips-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.05), rgba(212, 167, 106, 0.05));
+    border-radius: var(--radius-lg);
+    padding: 40px;
+}
+
+.tips-card h3 {
+    text-align: center;
+    color: var(--dark-color);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tips-card h3 i {
+    color: var(--primary-color);
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.tip {
+    background-color: white;
+    padding: 30px 25px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.tip:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.tip-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, rgba(139, 69, 19, 0.1), rgba(212, 167, 106, 0.1));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.tip h4 {
+    color: var(--dark-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.tip p {
+    color: var(--text-light);
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* ========== التجاوب ========== */
+@media (max-width: 768px) {
+    .steps-progress {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .steps-progress::before {
+        display: none;
+    }
+    
+    .guidance-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .documents-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-step {
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+    
+    .step-circle {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .guidance-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}

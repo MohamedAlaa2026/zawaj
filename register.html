@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسجيل - زواج كريم</title>
+    
+    <!-- الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+<body>
+    <!-- دعاء البداية -->
+    <div class="opening-dua">
+        <p>بسم الله الرحمن الرحيم • اللهم يسر ولا تعسر • وتمم بالخير</p>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <nav class="navbar">
+        <div class="container">
+            <!-- الشعار -->
+            <a href="index.html" class="logo">
+                <i class="fas fa-heart"></i>
+                <div class="logo-text">
+                    <span class="logo-main">زواج كريم</span>
+                    <span class="logo-sub">منصة الزواج الإسلامي</span>
+                </div>
+            </a>
+
+            <!-- القائمة الرئيسية -->
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="register.html" class="active"><i class="fas fa-user-plus"></i> التسجيل</a></li>
+                <li><a href="search.html"><i class="fas fa-search"></i> البحث</a></li>
+                <li><a href="stories.html"><i class="fas fa-heart-circle-check"></i> قصص النجاح</a></li>
+                <li><a href="consultation.html"><i class="fas fa-hands-praying"></i> استشارات شرعية</a></li>
+                <li><a href="library.html"><i class="fas fa-book-quran"></i> المكتبة</a></li>
+            </ul>
+
+            <!-- أزرار المستخدم -->
+            <div class="nav-actions">
+                <a href="login.html" class="btn btn-outline"><i class="fas fa-sign-in"></i> دخول</a>
+            </div>
+
+            <!-- زر القائمة المتنقلة -->
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- توجيه شرعي -->
+    <section class="sharia-guidance">
+        <div class="container">
+            <div class="guidance-card">
+                <div class="guidance-icon">
+                    <i class="fas fa-scale-balanced"></i>
+                </div>
+                <div class="guidance-content">
+                    <h3><i class="fas fa-info-circle"></i> توجيه شرعي مهم</h3>
+                    <p>"النظر إلى المخطوبة سنة، بشرط أن يكون بقصد الخاطبة، وبحضور محرم، وبدون خلوة"</p>
+                    <p class="guidance-ref">(مجموع فتاوى ابن عثيمين)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- خطوات التسجيل -->
+    <section class="registration-steps">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-road"></i> خطوات <span class="highlight">التسجيل</span></h2>
+                <p>رحلتك معنا تمر بثلاث مراحل لضمان الجدية والشرعية</p>
+            </div>
+            
+            <div class="steps-progress">
+                <div class="step active" data-step="1">
+                    <div class="step-circle">١</div>
+                    <div class="step-info">
+                        <h4>إنشاء الحساب</h4>
+                        <p>المعلومات الأساسية</p>
+                    </div>
+                </div>
+                
+                <div class="step" data-step="2">
+                    <div class="step-circle">٢</div>
+                    <div class="step-info">
+                        <h4>التفاصيل الشخصية</h4>
+                        <p>الصفات والمواصفات</p>
+                    </div>
+                </div>
+                
+                <div class="step" data-step="3">
+                    <div class="step-circle">٣</div>
+                    <div class="step-info">
+                        <h4>التحقق والمراجعة</h4>
+                        <p>المراجعة الشرعية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نموذج التسجيل -->
+    <section class="registration-form-section">
+        <div class="container">
+            <div class="registration-card">
+                <!-- الخطوة 1: معلومات أساسية -->
+                <div class="form-step active" id="step1">
+                    <div class="step-header">
+                        <h3><i class="fas fa-user-plus"></i> الخطوة الأولى: المعلومات الأساسية</h3>
+                        <p>الرجاء ملء المعلومات الأساسية بحرص ودقة</p>
+                    </div>
+                    
+                    <form class="registration-form" id="step1Form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i> الاسم الكامل *
+                                </label>
+                                <input type="text" id="fullName" required 
+                                       placeholder="الاسم الرباعي كما في الهوية">
+                                <small class="form-help">كما هو مكتوب في الوثائق الرسمية</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gender">
+                                    <i class="fas fa-venus-mars"></i> الجنس *
+                                </label>
+                                <select id="gender" required>
+                                    <option value="">اختر الجنس</option>
+                                    <option value="male">ذكر</option>
+                                    <option value="female">أنثى</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="birthDate">
+                                    <i class="fas fa-calendar"></i> تاريخ الميلاد *
+                                </label>
+                                <input type="date" id="birthDate" required>
+                                <small class="form-help">يجب أن يكون عمرك 18 سنة أو أكثر</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nationality">
+                                    <i class="fas fa-flag"></i> الجنسية *
+                                </label>
+                                <select id="nationality" required>
+                                    <option value="">اختر الجنسية</option>
+                                    <option value="sa">سعودي</option>
+                                    <option value="eg">مصري</option>
+                                    <option value="ae">إماراتي</option>
+                                    <option value="kw">كويتي</option>
+                                    <option value="qa">قطري</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="country">
+                                    <i class="fas fa-map-marker-alt"></i> الدولة *
+                                </label>
+                                <select id="country" required>
+                                    <option value="">اختر الدولة</option>
+                                    <option value="sa">المملكة العربية السعودية</option>
+                                    <option value="eg">مصر</option>
+                                    <option value="ae">الإمارات العربية المتحدة</option>
+                                    <option value="kw">الكويت</option>
+                                    <option value="qa">قطر</option>
+                                    <option value="other">دولة أخرى</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city">
+                                    <i class="fas fa-city"></i> المدينة *
+                                </label>
+                                <input type="text" id="city" required placeholder="المدينة التي تقيم فيها">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i> البريد الإلكتروني *
+                                </label>
+                                <input type="email" id="email" required 
+                                       placeholder="example@domain.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">
+                                    <i class="fas fa-phone"></i> رقم الجوال *
+                                </label>
+                                <input type="tel" id="phone" required 
+                                       placeholder="05xxxxxxxx">
+                                <small class="form-help">سيتم التحقق منه برسالة نصية</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">
+                                    <i class="fas fa-lock"></i> كلمة المرور *
+                                </label>
+                                <div class="password-input">
+                                    <input type="password" id="password" required 
+                                           placeholder="8 أحرف على الأقل">
+                                    <button type="button" class="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="form-help">يجب أن تحتوي على حروف وأرقام</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmPassword">
+                                    <i class="fas fa-lock"></i> تأكيد كلمة المرور *
+                                </label>
+                                <div class="password-input">
+                                    <input type="password" id="confirmPassword" required 
+                                           placeholder="أعد كتابة كلمة المرور">
+                                    <button type="button" class="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-agreement">
+                            <div class="agreement-check">
+                                <input type="checkbox" id="agreement" required>
+                                <label for="agreement">
+                                    أوافق على <a href="terms.html">الشروط والأحكام</a> و 
+                                    <a href="privacy.html">سياسة الخصوصية</a> للموقع
+                                </label>
+                            </div>
+                            
+                            <div class="agreement-check">
+                                <input type="checkbox" id="shariaAgreement" required>
+                                <label for="shariaAgreement">
+                                    أقر بأنني أبحث عن زواج شرعي وفق أحكام الشريعة الإسلامية
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" disabled>السابق</button>
+                            <button type="button" class="btn btn-primary" id="nextStep1">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- الخطوة 2: التفاصيل الشخصية -->
+                <div class="form-step" id="step2">
+                    <div class="step-header">
+                        <h3><i class="fas fa-user-tag"></i> الخطوة الثانية: التفاصيل الشخصية</h3>
+                        <p>صفاتك ومواصفات شريك الحياة الذي تبحث عنه</p>
+                    </div>
+                    
+                    <form class="registration-form" id="step2Form">
+                        <!-- معلومات دينية -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-mosque"></i> المعلومات الدينية</h4>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="religion">المذهب *</label>
+                                    <select id="religion" required>
+                                        <option value="">اختر المذهب</option>
+                                        <option value="sunni">سني</option>
+                                        <option value="shia">شيعي</option>
+                                        <option value="other">آخر</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="prayer">المحافظة على الصلاة *</label>
+                                    <select id="prayer" required>
+                                        <option value="">اختر مستوى المحافظة</option>
+                                        <option value="always">دائماً في وقتها</option>
+                                        <option value="mostly">غالباً في وقتها</option>
+                                        <option value="sometimes">أحياناً</option>
+                                        <option value="learning">أتعلم الصلاة</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hijab">الحجاب (للإناث)</label>
+                                    <select id="hijab">
+                                        <option value="">اختر نوع الحجاب</option>
+                                        <option value="full">حجاب كامل (نقاب)</option>
+                                        <option value="modest">حجاب محتشم</option>
+                                        <option value="sometimes">أحياناً</option>
+                                        <option value="none">لا أرتديه</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="quran">حفظ القرآن</label>
+                                    <select id="quran">
+                                        <option value="">اختر مستوى الحفظ</option>
+                                        <option value="complete">حافظ/ة للقرآن كاملاً</option>
+                                        <option value="parts">حافظ/ة لأجزاء</option>
+                                        <option value="learning">أتعلم حالياً</option>
+                                        <option value="none">لا أحفظ</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- معلومات شخصية -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-user-circle"></i> المعلومات الشخصية</h4>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="maritalStatus">الحالة الاجتماعية *</label>
+                                    <select id="maritalStatus" required>
+                                        <option value="">اختر الحالة الاجتماعية</option>
+                                        <option value="single">أعزب/عزباء</option>
+                                        <option value="divorced">مطلق/مطلقة</option>
+                                        <option value="widowed">أرمل/أرملة</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="children">هل لديك أطفال؟</label>
+                                    <select id="children">
+                                        <option value="">اختر الإجابة</option>
+                                        <option value="yes">نعم</option>
+                                        <option value="no">لا</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="education">المستوى التعليمي *</label>
+                                    <select id="education" required>
+                                        <option value="">اختر المؤهل</option>
+                                        <option value="phd">دكتوراه</option>
+                                        <option value="master">ماجستير</option>
+                                        <option value="bachelor">بكالوريوس</option>
+                                        <option value="diploma">دبلوم</option>
+                                        <option value="highschool">ثانوي</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="job">الوظيفة *</label>
+                                    <select id="job" required>
+                                        <option value="">اختر مجال العمل</option>
+                                        <option value="government">موظف حكومي</option>
+                                        <option value="private">موظف خاص</option>
+                                        <option value="business">صاحب عمل</option>
+                                        <option value="student">طالب/طالبة</option>
+                                        <option value="not_working">لا أعمل</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="about">نبذة عن شخصيتك *</label>
+                                <textarea id="about" rows="4" required 
+                                          placeholder="اكتب عن نفسك، هواياتك، طباعك، اهتماماتك..."></textarea>
+                                <small class="form-help">سيتم مراجعة هذا النص من الفريق الشرعي</small>
+                            </div>
+                        </div>
+                        
+                        <!-- مواصفات الشريك المطلوب -->
+                        <div class="form-section">
+                            <h4><i class="fas fa-heart"></i> مواصفات الشريك المطلوب</h4>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="partnerAge">العمر المطلوب</label>
+                                    <select id="partnerAge">
+                                        <option value="">لا يهم</option>
+                                        <option value="18-25">18-25 سنة</option>
+                                        <option value="26-30">26-30 سنة</option>
+                                        <option value="31-35">31-35 سنة</option>
+                                        <option value="36-40">36-40 سنة</option>
+                                        <option value="40+">40+ سنة</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="partnerEducation">المستوى التعليمي</label>
+                                    <select id="partnerEducation">
+                                        <option value="">لا يهم</option>
+                                        <option value="any">أي مؤهل</option>
+                                        <option value="university">جامعي</option>
+                                        <option value="highschool">ثانوي فأعلى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="partnerExpectations">توقعاتك من شريك الحياة</label>
+                                <textarea id="partnerExpectations" rows="3" 
+                                          placeholder="ما هي الصفات التي تبحث عنها في شريك/ة حياتك؟"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" id="prevStep2">
+                                <i class="fas fa-arrow-right"></i> السابق
+                            </button>
+                            <button type="button" class="btn btn-primary" id="nextStep2">
+                                التالي <i class="fas fa-arrow-left"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- الخطوة 3: التحقق والمراجعة -->
+                <div class="form-step" id="step3">
+                    <div class="step-header">
+                        <h3><i class="fas fa-check-circle"></i> الخطوة الثالثة: التحقق والمراجعة</h3>
+                        <p>المراجعة النهائية والموافقة على الشروط</p>
+                    </div>
+                    
+                    <div class="verification-content">
+                        <!-- ملخص المعلومات -->
+                        <div class="summary-section">
+                            <h4><i class="fas fa-clipboard-check"></i> ملخص معلوماتك</h4>
+                            <div class="summary-grid" id="registrationSummary">
+                                <!-- سيتم ملؤها بالجافاسكريبت -->
+                            </div>
+                        </div>
+                        
+                        <!-- رفع المستندات -->
+                        <div class="documents-section">
+                            <h4><i class="fas fa-file-upload"></i> المستندات المطلوبة</h4>
+                            <p>لضمان الجدية والشرعية، يرجى رفع المستندات التالية:</p>
+                            
+                            <div class="documents-grid">
+                                <div class="document-item">
+                                    <div class="document-icon">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <h5>صورة الهوية الوطنية</h5>
+                                        <p>يجب أن تكون سارية المفعول وواضحة</p>
+                                        <div class="document-upload">
+                                            <input type="file" id="nationalId" accept="image/*" hidden>
+                                            <label for="nationalId" class="btn btn-outline btn-small">
+                                                <i class="fas fa-upload"></i> رفع الصورة
+                                            </label>
+                                            <span class="upload-status" id="nationalIdStatus">لم يتم الرفع</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="document-item">
+                                    <div class="document-icon">
+                                        <i class="fas fa-camera"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <h5>صورة شخصية محتشمة</h5>
+                                        <p>صورة واضحة مع مراعاة الضوابط الشرعية</p>
+                                        <div class="document-upload">
+                                            <input type="file" id="personalPhoto" accept="image/*" hidden>
+                                            <label for="personalPhoto" class="btn btn-outline btn-small">
+                                                <i class="fas fa-upload"></i> رفع الصورة
+                                            </label>
+                                            <span class="upload-status" id="personalPhotoStatus">لم يتم الرفع</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="document-item">
+                                    <div class="document-icon">
+                                        <i class="fas fa-file-signature"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <h5>إقرار شرعي</h5>
+                                        <p>تعبئة نموذج الإقرار الشرعي</p>
+                                        <a href="sharia-statement.html" class="btn btn-outline btn-small" target="_blank">
+                                            <i class="fas fa-file-download"></i> تعبئة النموذج
+                                        </a>
+                                        <div class="document-upload" style="margin-top: 10px;">
+                                            <input type="file" id="shariaStatement" accept=".pdf,.jpg,.png" hidden>
+                                            <label for="shariaStatement" class="btn btn-outline btn-small">
+                                                <i class="fas fa-upload"></i> رفع الإقرار
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- إقرارات نهائية -->
+                        <div class="final-agreements">
+                            <div class="agreement-item">
+                                <input type="checkbox" id="finalAgreement" required>
+                                <label for="finalAgreement">
+                                    أقر بصحة جميع المعلومات المقدمة، وأتحمل المسؤولية الكاملة عن أي معلومات غير صحيحة
+                                </label>
+                            </div>
+                            
+                            <div class="agreement-item">
+                                <input type="checkbox" id="reviewAgreement" required>
+                                <label for="reviewAgreement">
+                                    أوافق على مراجعة ملفي من قبل الفريق الشرعي للموقع، وألتزم بتصحيح أي ملاحظات
+                                </label>
+                            </div>
+                            
+                            <div class="agreement-item">
+                                <input type="checkbox" id="privacyAgreement" required>
+                                <label for="privacyAgreement">
+                                    أوافق على أن تظل صورتي الشخصية مخفية حتى تتم الموافقة المبدئية من الطرف الآخر
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- زر الإرسال -->
+                        <div class="submit-section">
+                            <div class="sharia-note">
+                                <i class="fas fa-hands-praying"></i>
+                                <p>نسأل الله أن يوفقك للزواج الصالح، وأن يجعل هذا الموقع سبباً في تأسيس بيت مسلم</p>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="prevStep3">
+                                    <i class="fas fa-arrow-right"></i> السابق
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-large" id="submitRegistration">
+                                    <i class="fas fa-paper-plane"></i> إرسال طلب التسجيل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نصائح مهمة -->
+    <section class="registration-tips">
+        <div class="container">
+            <div class="tips-card">
+                <h3><i class="fas fa-lightbulb"></i> نصائح مهمة للتسجيل الناجح</h3>
+                
+                <div class="tips-grid">
+                    <div class="tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h4>الخصوصية أولاً</h4>
+                        <p>نضمن سرية معلوماتك، ولن يتم مشاركة أي بيانات شخصية دون موافقتك</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-scale-balanced"></i>
+                        </div>
+                        <h4>مراجعة شرعية</h4>
+                        <p>جميع الملفات تمر بمراجعة شرعية للتأكد من الالتزام بالضوابط الإسلامية</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>الصبر والجدية</h4>
+                        <p>الزواج مسؤولية، اختر بعناية وتأني، ولا تستعجل في اتخاذ القرار</p>
+                    </div>
+                    
+                    <div class="tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-pray"></i>
+                        </div>
+                        <h4>الدعاء والاستخارة</h4>
+                        <p>لا تنسَ الدعاء والاستخارة قبل اتخاذ أي قرار في رحلتك للزواج</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- معلومات الموقع -->
+                    <div class="footer-col">
+                        <a href="index.html" class="logo">
+                            <i class="fas fa-heart"></i>
+                            <div class="logo-text">
+                                <span class="logo-main">زواج كريم</span>
+                                <span class="logo-sub">منصة الزواج الإسلامي</span>
+                            </div>
+                        </a>
+                        <p class="footer-description">
+                            منصة إسلامية محافظة للتعارف الجاد بهدف الزواج، تراعي الضوابط الشرعية وتحافظ على الخصوصية.
+                        </p>
+                    </div>
+                    
+                    <!-- روابط سريعة -->
+                    <div class="footer-col">
+                        <h4><i class="fas fa-link"></i> روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                            <li><a href="login.html"><i class="fas fa-sign-in"></i> تسجيل الدخول</a></li>
+                            <li><a href="privacy.html"><i class="fas fa-user-shield"></i> سياسة الخصوصية</a></li>
+                            <li><a href="faq.html"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- اتصل بنا -->
+                    <div class="footer-col">
+                        <h4><i class="fas fa-headset"></i> اتصل بنا</h4>
+                        <ul class="contact-info">
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>للاستفسارات</strong>
+                                    <p>support@zawaj-kareem.com</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>الهاتف</strong>
+                                    <p>+966 11 123 4567</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- حقوق النشر -->
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>© 2026 زواج كريم. جميع الحقوق محفوظة.</p>
+                        <p>الزواج نصف الدين، فاحرص على إتمامه على الوجه الشرعي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>
